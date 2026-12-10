@@ -1,0 +1,48 @@
+Dear Editors,
+
+I am submitting the manuscript "Elastic Scaling and Load Balancing for Cloud-Native Web Services
+under Bursty Workloads: A Simulation-Based Evaluation" for consideration as a Research Article in
+the Journal of Simulation.
+
+The paper asks a question that practitioners and researchers keep answering differently: how much of
+the benefit of autoscaling comes from prediction, how much from headroom, and how much from the load
+balancer? A fixed-step stochastic model of a load-balanced web tier, with explicit startup delays,
+monitoring intervals and cooldown gates, is used to answer it across thirteen experiment groups and
+thirty replications per configuration. The submission contributes four results that I believe are new
+or newly quantified:
+
+  1. A headroom-tuning result. Predictive scaling is usually reported against a single static baseline.
+     Against a sweep of right-sized static tiers, and once its headroom budget is tuned, the controller
+     is on the cost-SLA frontier at every operating point and 7.5-27% cheaper at equal SLA.
+  2. A textbook-baseline comparison. The Kubernetes Horizontal Pod Autoscaler, implemented as a
+     proportional rule, beats a hand-written threshold controller by 8.5 percentage points of SLA
+     violations at 16% lower cost, so a naive threshold is a regression from what operators already run.
+  3. Trace-driven evidence. On measured Wikimedia traffic, flat and typical load needs no autoscaling,
+     while an abrupt six-fold flash crowd defeats every policy tested. The synthetic burst sits between
+     these extremes.
+  4. Validation. The queueing core reproduces a measured four-server queue to 6.1% on mean latency and
+     4.5% on P95 up to 89% utilisation, and a four-container podman deployment to 5.8% and 12.2% with no
+     parameter fitting.
+
+The manuscript is 6,400 words including tables and figures (limit 10,000), the abstract is 193 words
+(limit 200), there are six keywords (limit six), and the submission is format-free as permitted. All
+declarations are included: data availability, competing interests, funding, and use of AI tools. The
+simulator, the raw result files, the trace data and the figure sources are public, with fixed seeds, so
+every number in the paper can be regenerated.
+
+The paper is positioned as a methodological benchmark rather than a new controller, and I think that is
+the right frame for this journal: the value is a reproducible, validated comparison and a sizing
+guideline that others can extend, not another autoscaler. I have stated the limitations plainly,
+including that the validation uses a single host rather than a production cluster.
+
+This work is original, has not been published previously, and is not under consideration elsewhere. I
+am the sole author and approve the submission.
+
+Yours sincerely,
+
+Osman Goni
+School of Computer Science & Technology
+Nanjing University of Information Science & Technology
+Nanjing, China
+osmangoni.hq@gmail.com
+ORCID: 0009-0003-2400-6802
